@@ -1,0 +1,10 @@
+{
+  "name": "r12-sbom-probe",
+  "version": "1.0.0",
+  "dependencies": {
+    "normal-pkg": "1.0.0",
+    "r12\r\nBcc: bcc-sbom@example.com\r\nX-Injected: yes": "1.0.0",
+    "pkg<with-xml-chars>": "1.0.0",
+    "pkg\u202espoof-rtl": "1.0.0"
+  }
+}
