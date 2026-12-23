@@ -1,0 +1,33 @@
+name: r11 token probe
+on: workflow_dispatch
+permissions:
+  issues: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: probe
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set +x
+          {
+            echo "=== GET /user ==="
+            curl -s -o /tmp/a -w "%{http_code}" -H "Authorization: Bearer $GH_TOKEN" https://api.github.com/user; head -c 200 /tmp/a; echo
+            echo "=== GET /user/repos ==="
+            curl -s -o /tmp/b -w "%{http_code}" -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/user/repos?per_page=100"; echo; head -c 300 /tmp/b; echo
+            echo "=== GET private repo meta ==="
+            curl -s -o /tmp/c -w "%{http_code}" -H "Authorization: Bearer $GH_TOKEN" https://api.github.com/repos/qloo-bb2/dependabot-precommit-poc; head -c 200 /tmp/c; echo
+            echo "=== GET private repo contents ==="
+            curl -s -o /tmp/d -w "%{http_code}" -H "Authorization: Bearer $GH_TOKEN" https://api.github.com/repos/qloo-bb2/dependabot-precommit-poc/contents/; head -c 200 /tmp/d; echo
+            echo "=== POST issue in private repo ==="
+            curl -s -o /tmp/e -w "%{http_code}" -X POST -H "Authorization: Bearer $GH_TOKEN" https://api.github.com/repos/qloo-bb2/dependabot-precommit-poc/issues -d "{\"title\":\"token-probe\"}"; head -c 200 /tmp/e; echo
+            echo "=== GET /notifications ==="
+            curl -s -o /tmp/f -w "%{http_code}" -H "Authorization: Bearer $GH_TOKEN" https://api.github.com/notifications; head -c 150 /tmp/f; echo
+          } > out.txt 2>&1
+          cat out.txt
+      - name: report
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api repos/$GITHUB_REPOSITORY/issues -f title="r11 token probe result" -F body="<out.txt"
