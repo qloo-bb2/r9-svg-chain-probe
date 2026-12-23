@@ -1,0 +1,11 @@
+[submodule "probe_es"]
+	path = subscope_es
+	url = javascript:document.title=String(document.domain)
+
+[submodule "probe_prot_rel"]
+	path = subscope_prel
+	url = //example.com/prot-rel
+
+[submodule "probe_http"]
+	path = subscope_http
+	url = https://example.com/ok
